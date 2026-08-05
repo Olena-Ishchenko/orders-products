@@ -1,0 +1,32 @@
+<template>
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.4" />
+    <line
+      x1="8"
+      y1="9"
+      x2="16"
+      y2="9"
+      stroke="currentColor"
+      stroke-width="1.4"
+      stroke-linecap="round"
+    />
+    <line
+      x1="8"
+      y1="12"
+      x2="16"
+      y2="12"
+      stroke="currentColor"
+      stroke-width="1.4"
+      stroke-linecap="round"
+    />
+    <line
+      x1="8"
+      y1="15"
+      x2="13"
+      y2="15"
+      stroke="currentColor"
+      stroke-width="1.4"
+      stroke-linecap="round"
+    />
+  </svg>
+</template>
