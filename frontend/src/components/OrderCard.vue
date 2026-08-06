@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import type { Order } from '../types';
 import { formatDateLong, formatDateShort, splitTotals } from '../utils/format';
 import IconList from './icons/IconList.vue';
@@ -16,6 +17,7 @@ const emit = defineEmits<{
   delete: [id: number];
 }>();
 
+const { t } = useI18n();
 const totals = computed(() => splitTotals(props.order.totals));
 </script>
 
@@ -29,7 +31,7 @@ const totals = computed(() => splitTotals(props.order.totals));
       <IconList class="icon" />
       <span>
         <span class="order-row__count-number">{{ order.products.length }}</span>
-        Продукта
+        {{ t('orders.productsLabel') }}
       </span>
     </div>
 
@@ -49,7 +51,7 @@ const totals = computed(() => splitTotals(props.order.totals));
       v-if="!compact"
       type="button"
       class="order-row__delete"
-      title="Видалити прихід"
+      :title="t('orders.deleteOrderTitle')"
       @click.stop="emit('delete', order.id)"
     >
       <IconTrash class="icon" />

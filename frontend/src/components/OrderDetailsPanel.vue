@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import type { Order, Product } from '../types';
 import IconImage from './icons/IconImage.vue';
 import IconTrash from './icons/IconTrash.vue';
+import WarehouseMap from './WarehouseMap.vue';
 
 defineProps<{
   order: Order;
@@ -11,6 +13,8 @@ const emit = defineEmits<{
   close: [];
   'delete-product': [product: Product];
 }>();
+
+const { t } = useI18n();
 </script>
 
 <template>
@@ -33,16 +37,23 @@ const emit = defineEmits<{
           <span class="order-details__product-title">{{ product.title }}</span>
           <span class="order-details__product-serial">SN-{{ product.serialNumber }}</span>
         </div>
-        <span class="order-details__condition">{{ product.isNew ? 'Новий' : 'Б/У' }}</span>
+        <span class="order-details__condition">
+          {{ product.isNew ? t('products.conditionNew') : t('products.conditionUsed') }}
+        </span>
         <button
           type="button"
           class="order-details__delete"
-          title="Видалити продукт"
+          :title="t('orders.deleteProductTitle')"
           @click="emit('delete-product', product)"
         >
           <IconTrash class="icon" />
         </button>
       </li>
     </ul>
+
+    <div v-if="order.warehouseLat !== null && order.warehouseLng !== null" class="warehouse-map">
+      <h3 class="warehouse-map__title">{{ t('orders.warehouseTitle') }}</h3>
+      <WarehouseMap :lat="order.warehouseLat" :lng="order.warehouseLng" />
+    </div>
   </aside>
 </template>

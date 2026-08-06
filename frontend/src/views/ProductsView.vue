@@ -2,13 +2,16 @@
 import { computed, onMounted, ref } from 'vue';
 import { useStore } from 'vuex';
 import { useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import type { ProductWithOrder } from '../types';
 import ProductCard from '../components/ProductCard.vue';
 import TypeFilterSelect from '../components/TypeFilterSelect.vue';
 import DeleteConfirmModal from '../components/DeleteConfirmModal.vue';
+import ProductsTypeChart from '../components/ProductsTypeChart.vue';
 
 const store = useStore();
 const router = useRouter();
+const { t } = useI18n();
 
 const products = computed<ProductWithOrder[]>(() => store.state.products.list);
 const types = computed<string[]>(() => store.state.products.types);
@@ -53,7 +56,7 @@ const confirmDelete = async () => {
 <template>
   <div class="products-view">
     <div class="products-view__toolbar">
-      <h1 class="products-view__title">Продукти / {{ products.length }}</h1>
+      <h1 class="products-view__title">{{ t('products.title') }} / {{ products.length }}</h1>
       <TypeFilterSelect
         :types="types"
         :model-value="typeFilter"
@@ -61,21 +64,25 @@ const confirmDelete = async () => {
       />
     </div>
 
-    <p v-if="loading">Завантаження…</p>
+    <p v-if="loading">{{ t('common.loading') }}</p>
     <p v-else-if="error" class="text-danger">{{ error }}</p>
 
-    <div v-else class="products-table">
-      <ProductCard
-        v-for="product in products"
-        :key="product.id"
-        :product="product"
-        @delete="requestDelete"
-      />
+    <div v-else class="products-view__layout">
+      <div class="products-table">
+        <ProductCard
+          v-for="product in products"
+          :key="product.id"
+          :product="product"
+          @delete="requestDelete"
+        />
+      </div>
+
+      <ProductsTypeChart :products="products" />
     </div>
 
     <DeleteConfirmModal
       v-if="pendingDeleteProduct"
-      question="Ви впевнені, що хочете видалити цей продукт?"
+      :question="t('orders.deleteProductQuestion')"
       :title="pendingDeleteProduct.title"
       :subtitle="`SN-${pendingDeleteProduct.serialNumber}`"
       @cancel="cancelDelete"

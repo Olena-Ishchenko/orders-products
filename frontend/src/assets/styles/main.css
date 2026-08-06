@@ -489,6 +489,25 @@ a {
   color: var(--color-danger);
 }
 
+/* ===== WarehouseMap ===== */
+.warehouse-map {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.warehouse-map__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.warehouse-map__canvas {
+  height: 200px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
 /* ===== Products ===== */
 .products-view__toolbar {
   display: flex;
@@ -508,7 +527,39 @@ a {
   max-width: 220px;
 }
 
+.products-view__layout {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.products-chart {
+  flex: 0 0 280px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  padding: 1.25rem;
+}
+
+.products-chart__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.products-chart__canvas {
+  position: relative;
+  height: 220px;
+}
+
+.products-chart__empty {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
 .products-table {
+  flex: 1;
+  min-width: 0;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.6rem;

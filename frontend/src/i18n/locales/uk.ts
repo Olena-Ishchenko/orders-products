@@ -1,0 +1,61 @@
+export default {
+  nav: {
+    orders: 'Приход',
+    groups: 'Групи',
+    products: 'Продукти',
+    users: 'Користувачі',
+    settings: 'Налаштування',
+    login: 'Увійти',
+    logout: 'Вийти',
+  },
+  header: {
+    search: 'Пошук',
+  },
+  topMenu: {
+    online: 'онлайн',
+  },
+  common: {
+    loading: 'Завантаження…',
+  },
+  orders: {
+    title: 'Приходи',
+    productsLabel: 'Продукта',
+    productsCount: '{count} продукта',
+    deleteOrderTitle: 'Видалити прихід',
+    deleteOrderQuestion: 'Ви впевнені, що хочете видалити цей приход?',
+    deleteProductTitle: 'Видалити продукт',
+    deleteProductQuestion: 'Ви впевнені, що хочете видалити цей продукт?',
+    warehouseTitle: 'Розташування складу',
+  },
+  products: {
+    title: 'Продукти',
+    typeLabel: 'Тип:',
+    allTypes: 'Усі типи',
+    guaranteeFrom: 'з',
+    guaranteeTo: 'по',
+    conditionNew: 'Новий',
+    conditionUsed: 'Б/У',
+    chartTitle: 'Кількість продуктів по типах',
+    chartEmpty: 'Немає даних',
+    types: {
+      Monitors: 'Монітори',
+      Laptops: 'Ноутбуки',
+      Peripherals: 'Периферія',
+      Furniture: 'Меблі',
+    },
+  },
+  modal: {
+    cancel: 'Відмінити',
+    confirm: 'Видалити',
+  },
+  auth: {
+    loginTitle: 'Вхід',
+    registerTitle: 'Реєстрація',
+    email: 'Email',
+    password: 'Пароль',
+    loginButton: 'Увійти',
+    registerButton: 'Зареєструватися',
+    switchToRegister: 'Немає акаунта? Зареєструватися',
+    switchToLogin: 'Вже є акаунт? Увійти',
+  },
+};
