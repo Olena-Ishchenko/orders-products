@@ -2,9 +2,11 @@
 import { ref } from 'vue';
 import { useStore } from 'vuex';
 import { useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 
 const store = useStore();
 const router = useRouter();
+const { t } = useI18n();
 
 const mode = ref<'login' | 'register'>('login');
 const email = ref('');
@@ -34,12 +36,14 @@ const switchMode = () => {
 <template>
   <div class="auth-view">
     <form class="auth-view__form" @submit.prevent="submit">
-      <h1 class="auth-view__title">{{ mode === 'login' ? 'Вхід' : 'Реєстрація' }}</h1>
+      <h1 class="auth-view__title">
+        {{ mode === 'login' ? t('auth.loginTitle') : t('auth.registerTitle') }}
+      </h1>
 
-      <label class="form-label">Email</label>
+      <label class="form-label">{{ t('auth.email') }}</label>
       <input v-model="email" type="email" class="form-control" required autocomplete="email" />
 
-      <label class="form-label mt-3">Пароль</label>
+      <label class="form-label mt-3">{{ t('auth.password') }}</label>
       <input
         v-model="password"
         type="password"
@@ -52,11 +56,11 @@ const switchMode = () => {
       <p v-if="error()" class="text-danger mt-3 mb-0">{{ error() }}</p>
 
       <button type="submit" class="btn btn-primary w-100 mt-4" :disabled="submitting">
-        {{ mode === 'login' ? 'Увійти' : 'Зареєструватися' }}
+        {{ mode === 'login' ? t('auth.loginButton') : t('auth.registerButton') }}
       </button>
 
       <button type="button" class="btn btn-link w-100 mt-2" @click="switchMode">
-        {{ mode === 'login' ? 'Немає акаунта? Зареєструватися' : 'Вже є акаунт? Увійти' }}
+        {{ mode === 'login' ? t('auth.switchToRegister') : t('auth.switchToLogin') }}
       </button>
     </form>
   </div>

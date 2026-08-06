@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useStore } from 'vuex';
+import { useI18n } from 'vue-i18n';
 import dayjs from '../plugins/dayjs';
 import { formatDayMonth, formatTime, formatWeekday } from '../utils/format';
 import IconClock from './icons/IconClock.vue';
 
 const store = useStore();
+const { t } = useI18n();
 
 const now = ref(dayjs());
 let timer: ReturnType<typeof setInterval> | undefined;
@@ -30,7 +32,7 @@ const activeCount = computed<number | null>(() => store.state.session.activeCoun
   <div class="top-menu">
     <div class="top-menu__sessions">
       <span class="top-menu__sessions-dot"></span>
-      <span>{{ activeCount ?? '—' }} online</span>
+      <span>{{ activeCount ?? '—' }} {{ t('topMenu.online') }}</span>
     </div>
     <div class="top-menu__date">
       <div class="top-menu__weekday">{{ weekday }}</div>

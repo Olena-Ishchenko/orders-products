@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import IconShield from './icons/IconShield.vue';
 import TopMenu from './TopMenu.vue';
+
+const { t } = useI18n();
 </script>
 
 <template>
@@ -9,7 +12,12 @@ import TopMenu from './TopMenu.vue';
       <IconShield class="icon" />
       <span>Orders &amp; Products</span>
     </div>
-    <input class="form-control app-header__search" type="search" placeholder="Пошук" disabled />
+    <input
+      class="form-control app-header__search"
+      type="search"
+      :placeholder="t('header.search')"
+      disabled
+    />
     <div class="app-header__spacer"></div>
     <TopMenu />
   </header>

@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { useStore } from 'vuex';
 import { useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import type { Order, Product } from '../types';
 import OrderCard from '../components/OrderCard.vue';
 import OrderDetailsPanel from '../components/OrderDetailsPanel.vue';
@@ -9,6 +10,7 @@ import DeleteConfirmModal from '../components/DeleteConfirmModal.vue';
 
 const store = useStore();
 const router = useRouter();
+const { t } = useI18n();
 
 const orders = computed<Order[]>(() => store.state.orders.list);
 const loading = computed<boolean>(() => store.state.orders.loading);
@@ -76,9 +78,9 @@ const confirmDeleteProduct = async () => {
 
 <template>
   <div class="orders-view">
-    <h1 class="orders-view__title">Приходи / {{ orders.length }}</h1>
+    <h1 class="orders-view__title">{{ t('orders.title') }} / {{ orders.length }}</h1>
 
-    <p v-if="loading">Завантаження…</p>
+    <p v-if="loading">{{ t('common.loading') }}</p>
     <p v-else-if="error" class="text-danger">{{ error }}</p>
 
     <div v-else class="orders-view__layout">
@@ -106,16 +108,16 @@ const confirmDeleteProduct = async () => {
 
     <DeleteConfirmModal
       v-if="pendingDeleteOrder"
-      question="Ви впевнені, що хочете видалити цей приход?"
+      :question="t('orders.deleteOrderQuestion')"
       :title="pendingDeleteOrder.title"
-      :subtitle="`${pendingDeleteOrder.products.length} продукта`"
+      :subtitle="t('orders.productsCount', { count: pendingDeleteOrder.products.length })"
       @cancel="cancelDeleteOrder"
       @confirm="confirmDeleteOrder"
     />
 
     <DeleteConfirmModal
       v-if="pendingDeleteProduct"
-      question="Ви впевнені, що хочете видалити цей продукт?"
+      :question="t('orders.deleteProductQuestion')"
       :title="pendingDeleteProduct.title"
       :subtitle="`SN-${pendingDeleteProduct.serialNumber}`"
       @cancel="cancelDeleteProduct"

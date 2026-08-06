@@ -1,6 +1,10 @@
 import dayjs from 'dayjs';
 import 'dayjs/locale/uk';
 
-dayjs.locale('uk');
+export type DayjsLocale = 'uk' | 'en';
+
+export const setDayjsLocale = (locale: DayjsLocale) => {
+  dayjs.locale(locale);
+};
 
 export default dayjs;

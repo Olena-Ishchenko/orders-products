@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import IconList from './icons/IconList.vue';
 import IconTrash from './icons/IconTrash.vue';
 
@@ -12,6 +13,8 @@ const emit = defineEmits<{
   confirm: [];
   cancel: [];
 }>();
+
+const { t } = useI18n();
 </script>
 
 <template>
@@ -33,10 +36,12 @@ const emit = defineEmits<{
       </div>
 
       <div class="modal-box__footer">
-        <button type="button" class="modal-box__cancel" @click="emit('cancel')">Відмінити</button>
+        <button type="button" class="modal-box__cancel" @click="emit('cancel')">
+          {{ t('modal.cancel') }}
+        </button>
         <button type="button" class="modal-box__confirm" @click="emit('confirm')">
           <IconTrash class="icon" />
-          Видалити
+          {{ t('modal.confirm') }}
         </button>
       </div>
     </div>
