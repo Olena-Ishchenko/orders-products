@@ -53,7 +53,6 @@ const chartOptions = {
 
 <template>
   <div class="products-chart">
-    <h2 class="products-chart__title">{{ t('products.chartTitle') }}</h2>
     <div v-if="products.length" class="products-chart__canvas">
       <Doughnut :data="chartData" :options="chartOptions" />
     </div>

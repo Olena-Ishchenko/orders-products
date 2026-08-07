@@ -14,15 +14,17 @@ const { t } = useI18n();
 
 const orders = computed<Order[]>(() => store.state.orders.list);
 const loading = computed<boolean>(() => store.state.orders.loading);
-const error = computed<string | null>(() => store.state.orders.error);
+const listError = computed<string | null>(() => store.state.orders.listError);
 const expandedOrder = computed<Order | null>(() => store.getters['orders/expandedOrder']);
 
 const pendingDeleteOrderId = ref<number | null>(null);
 const pendingDeleteOrder = computed(() =>
   orders.value.find((order) => order.id === pendingDeleteOrderId.value),
 );
+const deleteOrderError = computed<string | null>(() => store.state.orders.deleteError);
 
 const pendingDeleteProduct = ref<Product | null>(null);
+const deleteProductError = computed<string | null>(() => store.state.products.deleteError);
 
 onMounted(() => {
   store.dispatch('orders/fetchOrders');
@@ -46,11 +48,15 @@ const requestDeleteOrder = (id: number) => {
 
 const cancelDeleteOrder = () => {
   pendingDeleteOrderId.value = null;
+  store.commit('orders/SET_DELETE_ERROR', null);
 };
 
 const confirmDeleteOrder = async () => {
   if (pendingDeleteOrderId.value !== null) {
     await store.dispatch('orders/deleteOrder', pendingDeleteOrderId.value);
+    if (store.state.orders.deleteError) {
+      return;
+    }
   }
   pendingDeleteOrderId.value = null;
 };
@@ -65,11 +71,15 @@ const requestDeleteProduct = (product: Product) => {
 
 const cancelDeleteProduct = () => {
   pendingDeleteProduct.value = null;
+  store.commit('products/SET_DELETE_ERROR', null);
 };
 
 const confirmDeleteProduct = async () => {
   if (pendingDeleteProduct.value) {
     await store.dispatch('products/deleteProduct', pendingDeleteProduct.value.id);
+    if (store.state.products.deleteError) {
+      return;
+    }
     await store.dispatch('orders/fetchOrders');
   }
   pendingDeleteProduct.value = null;
@@ -81,7 +91,7 @@ const confirmDeleteProduct = async () => {
     <h1 class="orders-view__title">{{ t('orders.title') }} / {{ orders.length }}</h1>
 
     <p v-if="loading">{{ t('common.loading') }}</p>
-    <p v-else-if="error" class="text-danger">{{ error }}</p>
+    <p v-else-if="listError" class="text-danger">{{ listError }}</p>
 
     <div v-else class="orders-view__layout">
       <div class="orders-view__list" :class="{ 'orders-view__list--compact': expandedOrder }">
@@ -111,6 +121,7 @@ const confirmDeleteProduct = async () => {
       :question="t('orders.deleteOrderQuestion')"
       :title="pendingDeleteOrder.title"
       :subtitle="t('orders.productsCount', { count: pendingDeleteOrder.products.length })"
+      :error="deleteOrderError"
       @cancel="cancelDeleteOrder"
       @confirm="confirmDeleteOrder"
     />
@@ -120,6 +131,7 @@ const confirmDeleteProduct = async () => {
       :question="t('orders.deleteProductQuestion')"
       :title="pendingDeleteProduct.title"
       :subtitle="`SN-${pendingDeleteProduct.serialNumber}`"
+      :error="deleteProductError"
       @cancel="cancelDeleteProduct"
       @confirm="confirmDeleteProduct"
     />

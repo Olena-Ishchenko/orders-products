@@ -523,33 +523,55 @@ a {
   margin: 0;
 }
 
+.products-view__toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .type-filter {
   max-width: 220px;
 }
 
-.products-view__layout {
+.products-view__chart-toggle {
   display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  border-radius: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  color: var(--color-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.products-view__chart-toggle .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--color-muted);
+  transition: transform 0.2s ease;
+}
+
+.products-view__chart-toggle--open .icon {
+  transform: rotate(180deg);
 }
 
 .products-chart {
-  flex: 0 0 280px;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.6rem;
   padding: 1.25rem;
-}
-
-.products-chart__title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
 }
 
 .products-chart__canvas {
   position: relative;
-  height: 220px;
+  height: 240px;
+  width: 240px;
 }
 
 .products-chart__empty {
@@ -557,9 +579,17 @@ a {
   font-size: 0.85rem;
 }
 
+.products-chart-fade-enter-active,
+.products-chart-fade-leave-active {
+  transition: opacity 0.15s ease;
+}
+
+.products-chart-fade-enter-from,
+.products-chart-fade-leave-to {
+  opacity: 0;
+}
+
 .products-table {
-  flex: 1;
-  min-width: 0;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.6rem;
@@ -766,6 +796,12 @@ a {
 .modal-box__preview-serial {
   font-size: 0.75rem;
   color: var(--color-muted);
+}
+
+.modal-box__error {
+  padding: 0 1.75rem 1rem;
+  margin: 0;
+  font-size: 0.85rem;
 }
 
 .modal-box__footer {

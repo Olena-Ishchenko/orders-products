@@ -7,6 +7,7 @@ defineProps<{
   question: string;
   title: string;
   subtitle: string;
+  error?: string | null;
 }>();
 
 const emit = defineEmits<{
@@ -34,6 +35,8 @@ const { t } = useI18n();
           <span class="modal-box__preview-serial">{{ subtitle }}</span>
         </div>
       </div>
+
+      <p v-if="error" class="modal-box__error text-danger">{{ error }}</p>
 
       <div class="modal-box__footer">
         <button type="button" class="modal-box__cancel" @click="emit('cancel')">
