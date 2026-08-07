@@ -32,7 +32,22 @@ https://orders-products-frontend.onrender.com/
 
 ## Швидкий старт
 
-### 1. Клонування і змінні оточення
+### Варіант A — весь стек у Docker (найпростіше)
+
+```bash
+git clone <repo-url>
+cd orders-products
+cp .env.example .env
+cp .env.example backend/.env
+# заповнити POSTGRES_*/JWT_SECRET/ADMIN_*/VITE_* у обох файлах
+docker compose up --build
+```
+
+`docker-compose.yml` бере `POSTGRES_*`/`VITE_*` з кореневого `.env` (для підстановки змінних і build-args фронтенда), а `JWT_SECRET`/`CLIENT_URL`/`ADMIN_*` — з `backend/.env`, тому заповнити треба обидва файли. Піднімає одразу PostgreSQL + backend + frontend у контейнерах (backend сам виконує міграції та сід при старті). Застосунок — на `http://localhost:8080`, API — на `http://localhost:3000`.
+
+### Варіант B — локальна розробка (БД в Docker, backend/frontend напряму)
+
+#### 1. Клонування і змінні оточення
 
 ```bash
 git clone <repo-url>
@@ -43,7 +58,7 @@ cp .env.example frontend/.env
 
 У `backend/.env` заповніть `DATABASE_URL`, `JWT_SECRET`, `ADMIN_EMAIL`/`ADMIN_PASSWORD` (сідиться як перший користувач). У `frontend/.env` — `VITE_API_URL` і `VITE_SOCKET_URL` (за замовчуванням `http://localhost:3000`).
 
-### 2. База даних (Docker)
+#### 2. База даних (Docker)
 
 ```bash
 docker compose up -d db
@@ -51,7 +66,7 @@ docker compose up -d db
 
 Піднімає локальний PostgreSQL на порту `5432` з параметрами з `.env`.
 
-### 3. Backend
+#### 3. Backend
 
 ```bash
 cd backend
@@ -63,7 +78,7 @@ npm run dev
 
 API буде доступне на `http://localhost:3000`. `npx prisma studio` — переглянути дані в БД через браузер.
 
-### 4. Frontend
+#### 4. Frontend
 
 ```bash
 cd frontend
