@@ -8,6 +8,8 @@ https://orders-products-frontend.onrender.com/
 
 Розгорнуто на Render (безкоштовний тариф — перший запит після простою може займати до хвилини, поки контейнери "прокидаються").
 
+**Відео-огляд функціоналу:** https://www.loom.com/share/b5f24f95bbe84f5498a7ae9d4fabae7a
+
 ## Стек
 
 **Frontend:** Vue 3, Vuex, Vue Router, TypeScript, Bootstrap, vue-i18n, Chart.js (vue-chartjs), Leaflet, Socket.io-client, dayjs
