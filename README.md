@@ -2,22 +2,31 @@
 
 SPA для обліку приходів (Orders) і товарів (Products). Тестове завдання dZENcode, рівень Junior+.
 
+## Демо
+
+https://orders-products-frontend.onrender.com/
+
+Розгорнуто на Render (безкоштовний тариф — перший запит після простою може займати до хвилини, поки контейнери "прокидаються").
+
 ## Стек
 
-**Frontend:** Vue 3, Vuex, Vue Router, TypeScript, Bootstrap, Socket.io-client, dayjs
+**Frontend:** Vue 3, Vuex, Vue Router, TypeScript, Bootstrap, vue-i18n, Chart.js (vue-chartjs), Leaflet, Socket.io-client, dayjs
 **Backend:** Node.js, Express (JavaScript), Prisma ORM, PostgreSQL, Socket.io, JWT (jsonwebtoken + bcryptjs)
+**Тести:** Vitest + @vue/test-utils (frontend), node:test (backend)
 **База даних:** PostgreSQL — локально через Docker Compose, на проді — Render Postgres
-**DevOps:** Docker, Docker Compose
+**DevOps:** Docker, Docker Compose (db + backend + frontend), Render
 
 ## Функціонал
 
-- **Orders** — список приходів з кількістю продуктів, датою створення у двох форматах, сумою у двох валютах (UAH/USD). Клік по приходу відкриває панель деталей поруч зі списком продуктів усередині нього.
-- **Products** — список продуктів з фільтром по типу (селект), ціна та назва приходу для кожного продукту.
+- **Orders** — список приходів з кількістю продуктів, датою створення у двох форматах, сумою у двох валютах (UAH/USD). Клік по приходу відкриває панель деталей поруч зі списком продуктів усередині нього, включно з картою складу (Leaflet), якщо для приходу задані координати.
+- **Products** — список продуктів з фільтром по типу (селект), графік розподілу продуктів по типах (Chart.js), ціна та назва приходу для кожного продукту.
 - **Видалення** — у приходів і в кожного продукту окремо, з попапом підтвердження. Потребує авторизації.
 - **Авторизація** — реєстрація та вхід по email/паролю (JWT), токен зберігається в localStorage і переживає перезавантаження сторінки.
 - **TopMenu** — годинник у реальному часі + лічильник активних сесій браузера через WebSocket (Socket.io).
 - **NavigationMenu** — роут-навігація Orders/Products.
+- **i18n** — перемикання UA/EN (vue-i18n), синхронізовано з локаллю дат (dayjs).
 - Lazy loading сторінок, анімовані переходи між роутами.
+- Unit-тести на ключову логіку store-модулів, утиліт форматування та компонентів.
 
 ## Швидкий старт
 
@@ -75,11 +84,10 @@ npm run dev
 ```
 backend/    Express API (JS) + Prisma-схема, міграції, сід
 frontend/   Vue 3 + TypeScript SPA
-docker-compose.yml   PostgreSQL + backend (dev)
+docker-compose.yml   PostgreSQL + backend + frontend
 ```
 
-## У розробці
+## Відомі обмеження
 
-- i18n (UA/EN), графік по типах продуктів, карта складу (Leaflet)
-- Unit-тести, лінт-конфіг фронтенду
-- Docker-сервіс для frontend, розгортання на Render
+- SSR не реалізовано (чистий SPA на Vite, без Nuxt) — свідомий вибір для проєкту без вимог до SEO/first-paint.
+- Безкоштовний тариф Render "засинає" без трафіку — перший запит після простою повільніший.
