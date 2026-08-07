@@ -150,6 +150,15 @@ const orders = [
 ];
 
 async function main() {
+  // Seeding wipes all data first, so re-running it on every container
+  // restart would destroy registered users and any changes made through
+  // the app. Only seed an empty database.
+  const existingOrderCount = await prisma.order.count();
+  if (existingOrderCount > 0) {
+    console.log('Database already has data, skipping seed.');
+    return;
+  }
+
   await prisma.productPrice.deleteMany();
   await prisma.product.deleteMany();
   await prisma.order.deleteMany();

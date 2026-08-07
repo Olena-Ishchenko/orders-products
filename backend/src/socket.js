@@ -1,8 +1,9 @@
 const { Server } = require('socket.io');
+const corsOrigin = require('./lib/corsOrigin');
 
 const attachSocket = (httpServer) => {
   const io = new Server(httpServer, {
-    cors: { origin: process.env.CLIENT_URL },
+    cors: { origin: corsOrigin },
   });
 
   let activeCount = 0;
