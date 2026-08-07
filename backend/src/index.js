@@ -7,10 +7,11 @@ const authRouter = require('./routes/auth');
 const ordersRouter = require('./routes/orders');
 const productsRouter = require('./routes/products');
 const attachSocket = require('./socket');
+const corsOrigin = require('./lib/corsOrigin');
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL }));
+app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));

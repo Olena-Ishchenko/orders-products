@@ -3,6 +3,7 @@ const prisma = require('../lib/prisma');
 const { serializeOrder } = require('../utils/serialize');
 const asyncHandler = require('../utils/asyncHandler');
 const requireAuth = require('../middleware/auth');
+const { parseId } = require('../utils/validate');
 
 const router = Router();
 
@@ -27,7 +28,10 @@ router.get(
 router.get(
   '/:id',
   asyncHandler(async (req, res) => {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
+    if (id === null) {
+      return res.status(400).json({ error: 'Invalid order id' });
+    }
     const order = await prisma.order.findUnique({
       where: { id },
       include: ORDER_INCLUDE,
@@ -43,7 +47,10 @@ router.delete(
   '/:id',
   requireAuth,
   asyncHandler(async (req, res) => {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
+    if (id === null) {
+      return res.status(400).json({ error: 'Invalid order id' });
+    }
     try {
       await prisma.order.delete({ where: { id } });
       res.status(204).end();

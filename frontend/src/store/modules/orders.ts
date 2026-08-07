@@ -6,7 +6,8 @@ import type { RootState } from '../types';
 interface OrdersState {
   list: Order[];
   loading: boolean;
-  error: string | null;
+  listError: string | null;
+  deleteError: string | null;
   expandedId: number | null;
 }
 
@@ -15,15 +16,19 @@ export const orders: Module<OrdersState, RootState> = {
   state: () => ({
     list: [],
     loading: false,
-    error: null,
+    listError: null,
+    deleteError: null,
     expandedId: null,
   }),
   mutations: {
     SET_LOADING(state, value: boolean) {
       state.loading = value;
     },
-    SET_ERROR(state, value: string | null) {
-      state.error = value;
+    SET_LIST_ERROR(state, value: string | null) {
+      state.listError = value;
+    },
+    SET_DELETE_ERROR(state, value: string | null) {
+      state.deleteError = value;
     },
     SET_ORDERS(state, orders: Order[]) {
       state.list = orders;
@@ -41,19 +46,27 @@ export const orders: Module<OrdersState, RootState> = {
   actions: {
     async fetchOrders({ commit }) {
       commit('SET_LOADING', true);
-      commit('SET_ERROR', null);
+      commit('SET_LIST_ERROR', null);
       try {
         const orders = await http.get<Order[]>('/api/orders');
         commit('SET_ORDERS', orders);
       } catch (error) {
-        commit('SET_ERROR', error instanceof Error ? error.message : 'Failed to load orders');
+        commit('SET_LIST_ERROR', error instanceof Error ? error.message : 'Failed to load orders');
       } finally {
         commit('SET_LOADING', false);
       }
     },
     async deleteOrder({ commit, rootState }, id: number) {
-      await http.delete(`/api/orders/${id}`, rootState.auth.token);
-      commit('REMOVE_ORDER', id);
+      commit('SET_DELETE_ERROR', null);
+      try {
+        await http.delete(`/api/orders/${id}`, rootState.auth.token);
+        commit('REMOVE_ORDER', id);
+      } catch (error) {
+        commit(
+          'SET_DELETE_ERROR',
+          error instanceof Error ? error.message : 'Failed to delete order',
+        );
+      }
     },
     toggleExpanded({ commit }, id: number) {
       commit('SET_EXPANDED', id);

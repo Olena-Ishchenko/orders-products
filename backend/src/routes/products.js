@@ -3,6 +3,7 @@ const prisma = require('../lib/prisma');
 const { serializeProductWithOrder } = require('../utils/serialize');
 const asyncHandler = require('../utils/asyncHandler');
 const requireAuth = require('../middleware/auth');
+const { parseId } = require('../utils/validate');
 
 const router = Router();
 
@@ -40,7 +41,10 @@ router.delete(
   '/:id',
   requireAuth,
   asyncHandler(async (req, res) => {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
+    if (id === null) {
+      return res.status(400).json({ error: 'Invalid product id' });
+    }
     try {
       await prisma.product.delete({ where: { id } });
       res.status(204).end();

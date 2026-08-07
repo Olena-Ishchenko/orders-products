@@ -4,7 +4,8 @@ export interface RootState {
   orders: {
     list: Order[];
     loading: boolean;
-    error: string | null;
+    listError: string | null;
+    deleteError: string | null;
     expandedId: number | null;
   };
   products: {
@@ -12,7 +13,8 @@ export interface RootState {
     types: string[];
     typeFilter: string;
     loading: boolean;
-    error: string | null;
+    listError: string | null;
+    deleteError: string | null;
   };
   session: {
     activeCount: number | null;
